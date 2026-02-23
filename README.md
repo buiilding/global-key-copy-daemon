@@ -7,6 +7,17 @@ Default behavior:
 - Idle clear timeout: `3` seconds
 - Buffer: rolling character history (`4096` max)
 
+## Prebuilt Downloads
+
+Prebuilt binaries and installers are published on each tagged release:
+
+- `.exe` for Windows (`keycopy-daemon-windows-x64.exe`)
+- `.dmg` for macOS Apple Silicon (`keycopy-daemon-macos-arm64.dmg`)
+- `.deb` for Ubuntu/Debian amd64 (`keycopy-daemon_<version>_amd64.deb`)
+
+Release page:
+- `https://github.com/buiilding/global-key-copy-daemon/releases/latest`
+
 ## Important limitations
 
 - This captures key events, not each app's final text state.
@@ -41,6 +52,12 @@ Then:
 3. Paste somewhere else to confirm copied text.
 
 Stop with `Ctrl+C` in the daemon terminal.
+
+## Windows and macOS Notes
+
+- Windows: run the `.exe` from release assets.
+- macOS: open the `.dmg`, copy the binary out, then run it from Terminal.
+- Linux: install the `.deb` or run from source.
 
 ## Install as user service (auto-start)
 

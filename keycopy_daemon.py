@@ -67,15 +67,26 @@ def _which(binary: str) -> Optional[str]:
 
 
 def copy_to_clipboard(text: str) -> None:
-    # Prefer wl-copy on Wayland, fallback to xclip/xsel.
-    cmd = _first_available_cmd(
-        [
-            ["wl-copy", "--type", "text/plain"],
-            ["xclip", "-selection", "clipboard"],
-            ["xsel", "--clipboard", "--input"],
-        ]
-    )
+    # Use native clipboard tooling per platform when possible.
+    if sys.platform == "darwin":
+        cmd = _first_available_cmd([["pbcopy"]])
+    elif os.name == "nt":
+        cmd = _first_available_cmd([["clip"]])
+    else:
+        # Prefer wl-copy on Wayland, fallback to xclip/xsel.
+        cmd = _first_available_cmd(
+            [
+                ["wl-copy", "--type", "text/plain"],
+                ["xclip", "-selection", "clipboard"],
+                ["xsel", "--clipboard", "--input"],
+            ]
+        )
+
     if not cmd:
+        if sys.platform == "darwin":
+            raise ClipboardError("No clipboard tool found. Expected: pbcopy.")
+        if os.name == "nt":
+            raise ClipboardError("No clipboard tool found. Expected: clip.exe.")
         raise ClipboardError("No clipboard tool found. Install wl-clipboard, xclip, or xsel.")
 
     proc = subprocess.run(cmd, input=text.encode("utf-8"), capture_output=True, check=False)
