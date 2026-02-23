@@ -68,16 +68,17 @@ jobs:
               chmod 755 pkg/usr/bin/keycopy-daemon
               cp README.md pkg/usr/share/doc/keycopy-daemon/README.md
 
-              cat > pkg/DEBIAN/control <<CONTROL
-Package: keycopy-daemon
-Version: ${{ steps.meta.outputs.version }}
-Section: utils
-Priority: optional
-Architecture: amd64
-Maintainer: buiilding
-Description: Global key history clipboard daemon
- A global key-history daemon that copies recent typed text on hotkey.
-CONTROL
+              VERSION="${{ steps.meta.outputs.version }}"
+              {
+                echo "Package: keycopy-daemon"
+                echo "Version: ${VERSION}"
+                echo "Section: utils"
+                echo "Priority: optional"
+                echo "Architecture: amd64"
+                echo "Maintainer: buiilding"
+                echo "Description: Global key history clipboard daemon"
+                echo " A global key-history daemon that copies recent typed text on hotkey."
+              } > pkg/DEBIAN/control
 
               dpkg-deb --build --root-owner-group pkg out/keycopy-daemon_${{ steps.meta.outputs.version }}_amd64.deb
               ;;
